@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dhatri Shree Podugu - Machine Learning Engineer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --blue-primary: #1e3a5f;
+            --blue-secondary: #2c5282;
+            --blue-light: #3182ce;
+            --blue-accent: #4299e1;
+            --white: #ffffff;
+            --off-white: #f7fafc;
+            --gray-light: #edf2f7;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #e8f4fc 0%, #f0f7ff 25%, #ffffff 50%, #eef5fc 75%, #e8f4fc 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            color: #2d3748;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        nav {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 20px rgba(30, 58, 95, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            transition: box-shadow 0.3s;
+        }
+
+        nav:hover {
+            box-shadow: 0 4px 24px rgba(30, 58, 95, 0.12);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        nav a {
+            color: var(--blue-primary);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            position: relative;
+            padding: 0.25rem 0;
+            transition: color 0.3s;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--blue-accent), var(--blue-light));
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--blue-accent);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--blue-primary) 0%, var(--blue-secondary) 50%, #1a4d7a 100%);
+            background-size: 200% 200%;
+            animation: gradientShift 12s ease infinite;
+            color: var(--white);
+            padding: 4rem 2rem;
+            box-shadow: 0 8px 32px rgba(30, 58, 95, 0.3);
+        }
+
+        .header-inner {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .profile-photo-wrap {
+            flex-shrink: 0;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .profile-photo {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+            transition: transform 0.4s, box-shadow 0.4s, border-color 0.4s;
+        }
+
+        .profile-photo-wrap:hover .profile-photo {
+            transform: scale(1.05);
+            box-shadow: 0 16px 48px rgba(0, 0, 0, 0.35);
+            border-color: rgba(255, 255, 255, 0.9);
+        }
+
+        .header-content {
+            text-align: center;
+            flex: 1;
+            min-width: 280px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.02em;
+        }
+
+        .header .tagline {
+            font-size: 1.25rem;
+            opacity: 0.95;
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+        }
+
+        .header .description {
+            font-size: 1rem;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            line-height: 1.7;
+        }
+
+        .header-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 1.5rem;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--white);
+            color: var(--blue-primary);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-primary:hover {
+            background: var(--off-white);
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        @media (max-width: 640px) {
+            .header-inner {
+                flex-direction: column;
+                gap: 2rem;
+            }
+
+            .profile-photo {
+                width: 160px;
+                height: 160px;
+            }
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 3rem 1.5rem;
+        }
+
+        section {
+            margin-bottom: 4rem;
+            scroll-margin-top: 80px;
+        }
+
+        h2 {
+            color: var(--blue-primary);
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            text-align: center;
+            padding-bottom: 0.75rem;
+            border-bottom: 3px solid var(--blue-accent);
+        }
+
+        .about-me {
+            background: var(--white);
+            border-left: 4px solid var(--blue-secondary);
+            padding: 2rem 2.5rem;
+            border-radius: 0 8px 8px 0;
+            box-shadow: 0 1px 3px rgba(30, 58, 95, 0.08);
+            line-height: 1.8;
+            color: #4a5568;
+            font-size: 1.05rem;
+        }
+
+        .about-me p {
+            margin-bottom: 1rem;
+        }
+
+        .about-me p:last-child {
+            margin-bottom: 0;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 1.5rem;
+            background: var(--white);
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(30, 58, 95, 0.08);
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--blue-primary);
+        }
+
+        .stat-label {
+            color: #718096;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+
+        .skill-category {
+            background: var(--white);
+            border-left: 4px solid var(--blue-secondary);
+            padding: 1.5rem 2rem;
+            margin-bottom: 1.25rem;
+            border-radius: 0 8px 8px 0;
+            box-shadow: 0 1px 3px rgba(30, 58, 95, 0.08);
+            transition: box-shadow 0.2s;
+        }
+
+        .skill-category:hover {
+            box-shadow: 0 4px 12px rgba(30, 58, 95, 0.12);
+        }
+
+        .skill-category h3 {
+            color: var(--blue-primary);
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .skill-tag {
+            background: var(--blue-accent);
+            color: var(--white);
+            padding: 0.4rem 0.85rem;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .project {
+            background: var(--white);
+            border-left: 4px solid var(--blue-secondary);
+            padding: 2rem 2.5rem;
+            margin-bottom: 2rem;
+            border-radius: 0 12px 12px 0;
+            box-shadow: 0 4px 20px rgba(30, 58, 95, 0.08);
+            transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 0;
+            background: linear-gradient(180deg, var(--blue-accent), var(--blue-light));
+            transition: height 0.35s ease;
+        }
+
+        .project:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 16px 40px rgba(30, 58, 95, 0.15);
+            border-left-color: var(--blue-accent);
+        }
+
+        .project:hover::before {
+            height: 100%;
+        }
+
+        .project-title {
+            font-weight: 700;
+            color: var(--blue-primary);
+            font-size: 1.3rem;
+            margin-bottom: 0.75rem;
+            transition: color 0.3s;
+        }
+
+        .project:hover .project-title {
+            color: var(--blue-accent);
+        }
+
+        .project-description {
+            color: #4a5568;
+            font-size: 1rem;
+            line-height: 1.7;
+            margin-bottom: 1rem;
+        }
+
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .tech-tag {
+            background: linear-gradient(135deg, var(--blue-accent), var(--blue-light));
+            color: var(--white);
+            padding: 0.35rem 0.75rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .tech-tag:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 4px 12px rgba(66, 153, 225, 0.4);
+        }
+
+        .project-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--blue-secondary);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.3s, transform 0.3s, gap 0.3s;
+        }
+
+        .project-link:hover {
+            color: var(--blue-accent);
+            transform: translateX(6px);
+            gap: 0.75rem;
+        }
+
+        .job {
+            background: var(--white);
+            border-left: 4px solid var(--blue-secondary);
+            padding: 1.75rem 2rem;
+            margin-bottom: 1.5rem;
+            border-radius: 0 12px 12px 0;
+            box-shadow: 0 4px 20px rgba(30, 58, 95, 0.08);
+            transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .job::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 0;
+            background: linear-gradient(180deg, var(--blue-accent), var(--blue-light));
+            transition: height 0.35s ease;
+        }
+
+        .job:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 16px 40px rgba(30, 58, 95, 0.15);
+            border-left-color: var(--blue-accent);
+        }
+
+        .job:hover::before {
+            height: 100%;
+        }
+
+        .job-title {
+            font-weight: 700;
+            color: var(--blue-primary);
+            font-size: 1.2rem;
+            margin-bottom: 0.25rem;
+            transition: color 0.3s;
+        }
+
+        .job:hover .job-title {
+            color: var(--blue-accent);
+        }
+
+        .job-company {
+            font-weight: 600;
+            color: #4a5568;
+            font-size: 1.05rem;
+            margin-bottom: 0.25rem;
+            transition: color 0.3s;
+        }
+
+        .job:hover .job-company {
+            color: var(--blue-secondary);
+        }
+
+        .job-meta {
+            color: #718096;
+            font-size: 0.95rem;
+            margin-top: 0.5rem;
+        }
+
+        .job-description {
+            color: #4a5568;
+            margin-top: 1rem;
+            line-height: 1.7;
+            transition: color 0.3s;
+        }
+
+        .job:hover .job-description {
+            color: #4a5568;
+        }
+
+        .job-description ul {
+            margin-left: 1.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .job-description li {
+            margin-bottom: 0.4rem;
+            transition: transform 0.25s;
+        }
+
+        .job:hover .job-description li {
+            transform: translateX(4px);
+        }
+
+        .section-reveal .job,
+        .section-reveal .project {
+            opacity: 0;
+            transform: translateY(28px);
+        }
+
+        .section-reveal.visible .job,
+        .section-reveal.visible .project {
+            animation: fadeInUp 0.55s ease forwards;
+        }
+
+        .section-reveal.visible .job:nth-child(2),
+        .section-reveal.visible .project:nth-child(2) { animation-delay: 0.05s; }
+        .section-reveal.visible .job:nth-child(3),
+        .section-reveal.visible .project:nth-child(3) { animation-delay: 0.1s; }
+        .section-reveal.visible .job:nth-child(4),
+        .section-reveal.visible .project:nth-child(4) { animation-delay: 0.15s; }
+        .section-reveal.visible .job:nth-child(5),
+        .section-reveal.visible .project:nth-child(5) { animation-delay: 0.2s; }
+        .section-reveal.visible .job:nth-child(6),
+        .section-reveal.visible .project:nth-child(6) { animation-delay: 0.25s; }
+
+        .edu-item, .cert-item, .leadership-item {
+            background: var(--white);
+            border-left: 4px solid var(--blue-secondary);
+            padding: 1.5rem 2rem;
+            margin-bottom: 1.25rem;
+            border-radius: 0 8px 8px 0;
+            box-shadow: 0 1px 3px rgba(30, 58, 95, 0.08);
+            transition: box-shadow 0.2s;
+        }
+
+        .edu-item:hover, .cert-item:hover, .leadership-item:hover {
+            box-shadow: 0 4px 12px rgba(30, 58, 95, 0.12);
+        }
+
+        .cert-item .job-title, .leadership-item .job-title {
+            font-size: 1.1rem;
+        }
+
+        .cert-type {
+            color: #718096;
+            font-size: 0.9rem;
+            font-style: italic;
+            margin-top: 0.25rem;
+        }
+
+        .cert-link {
+            display: block;
+            text-decoration: none;
+            color: inherit;
+            cursor: pointer;
+            transition: box-shadow 0.2s, transform 0.2s;
+        }
+
+        .cert-link:hover {
+            transform: translateY(-2px);
+        }
+
+        .cert-link .view-cert {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            margin-top: 0.75rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--blue-secondary);
+            transition: color 0.2s;
+        }
+
+        .cert-link:hover .view-cert {
+            color: var(--blue-accent);
+        }
+
+        .cert-link .view-cert::after {
+            content: " →";
+        }
+
+        .contact-info {
+            background: var(--white);
+            border-left: 4px solid var(--blue-secondary);
+            padding: 2rem 2.5rem;
+            border-radius: 0 8px 8px 0;
+            box-shadow: 0 1px 3px rgba(30, 58, 95, 0.08);
+        }
+
+        .contact-item {
+            margin-bottom: 1.25rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .contact-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .contact-label {
+            font-weight: 600;
+            color: var(--blue-primary);
+            min-width: 100px;
+        }
+
+        .contact-value {
+            color: #4a5568;
+        }
+
+        .contact-value a {
+            color: var(--blue-secondary);
+            text-decoration: none;
+        }
+
+        .contact-value a:hover {
+            color: var(--blue-accent);
+            text-decoration: underline;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem 1rem;
+            color: #718096;
+            font-size: 0.9rem;
+            border-top: 1px solid var(--gray-light);
+            margin-top: 3rem;
+            background: var(--white);
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .header .tagline {
+                font-size: 1.1rem;
+            }
+
+            .container {
+                padding: 2rem 1rem;
+            }
+
+            h2 {
+                font-size: 1.75rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#certifications">Certifications</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#leadership">Leadership</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <header class="header" id="home">
+        <div class="header-inner">
+            <div class="profile-photo-wrap">
+                <img src="profile-photo.jpg" alt="Dhatri Shree Podugu - AI/ML Engineer" class="profile-photo">
+            </div>
+            <div class="header-content">
+                <h1>Dhatri Shree Podugu</h1>
+                <p class="tagline">AI/ML Engineer</p>
+                <p class="description">Passionate about building scalable machine learning systems and deploying AI solutions that drive real-world impact. 5+ years of experience in ML and Data Analytics.</p>
+                <div class="header-buttons">
+                    <a href="#projects" class="btn btn-primary">View My Work</a>
+                    <a href="#contact" class="btn btn-secondary">Get In Touch</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section id="about">
+            <h2>About Me</h2>
+            <div class="about-me">
+                <p>I'm a dedicated Machine Learning Engineer with 5+ years of experience in developing and deploying cutting-edge AI solutions. My passion lies in creating intelligent systems that solve complex problems and drive business value across various industries.</p>
+                <p>With a strong foundation in mathematics, statistics, and computer science, I specialize in building end-to-end ML pipelines, from data preprocessing to model deployment. I'm particularly interested in deep learning, natural language processing, computer vision, and unsupervised learning applications.</p>
+            </div>
+            <div class="stats">
+                <div class="stat-item">
+                    <div class="stat-number">5+</div>
+                    <div class="stat-label">Years Experience</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">10+</div>
+                    <div class="stat-label">ML Models Deployed</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills">
+            <h2>Technical Skills</h2>
+            <div class="skill-category">
+                <h3>Machine Learning</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">Python</span>
+                    <span class="skill-tag">TensorFlow</span>
+                    <span class="skill-tag">PyTorch</span>
+                    <span class="skill-tag">Scikit-learn</span>
+                    <span class="skill-tag">Keras</span>
+                    <span class="skill-tag">Pandas</span>
+                    <span class="skill-tag">NumPy</span>
+                </div>
+            </div>
+            <div class="skill-category">
+                <h3>Deep Learning</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">Neural Networks</span>
+                    <span class="skill-tag">CNN</span>
+                    <span class="skill-tag">RNN/LSTM</span>
+                    <span class="skill-tag">Transformers</span>
+                    <span class="skill-tag">Computer Vision</span>
+                    <span class="skill-tag">NLP</span>
+                </div>
+            </div>
+            <div class="skill-category">
+                <h3>Data & Analytics</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">SQL</span>
+                    <span class="skill-tag">Apache Spark</span>
+                    <span class="skill-tag">Hadoop</span>
+                    <span class="skill-tag">Tableau</span>
+                    <span class="skill-tag">Power BI</span>
+                    <span class="skill-tag">Statistics</span>
+                </div>
+            </div>
+            <div class="skill-category">
+                <h3>Cloud & DevOps</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">AWS</span>
+                    <span class="skill-tag">Azure</span>
+                    <span class="skill-tag">GCP</span>
+                    <span class="skill-tag">Docker</span>
+                    <span class="skill-tag">Kubernetes</span>
+                    <span class="skill-tag">MLflow</span>
+                    <span class="skill-tag">Git</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="experience" class="section-reveal">
+            <h2>Professional Experience</h2>
+
+            <div class="job">
+                <div class="job-title">Generative AI Engineer</div>
+                <div class="job-company">Voya Financial</div>
+                <div class="job-meta">New York, NY · Apr 2024 — Present</div>
+                <div class="job-description">
+                    Developing and deploying generative AI solutions for enterprise applications, focusing on LLMs, RAG systems, and multimodal AI.
+                    <ul>
+                        <li>Built end-to-end RAG pipelines for document analysis and Q&A systems</li>
+                        <li>Implemented LLM-based solutions achieving high accuracy and low latency</li>
+                        <li>Collaborated with cross-functional teams to deliver production-ready AI solutions</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="job">
+                <div class="job-title">Data Scientist</div>
+                <div class="job-company">Corevitas</div>
+                <div class="job-meta">Waltham, MA · July 2023 – Mar 2024</div>
+                <div class="job-description">
+                    Developed and deployed machine learning solutions for healthcare analytics, focusing on predictive modeling and data insights.
+                    <ul>
+                        <li>Built predictive models for healthcare outcomes analysis</li>
+                        <li>Implemented data preprocessing and feature engineering pipelines</li>
+                        <li>Delivered actionable insights through data visualization and reporting</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="job">
+                <div class="job-title">AI/ML Engineer</div>
+                <div class="job-company">Walmart</div>
+                <div class="job-meta">Sunnyvale, CA · Oct 2022 – June 2023</div>
+                <div class="job-description">
+                    Developed and deployed AI/ML solutions for retail applications, focusing on recommendation systems and demand forecasting.
+                    <ul>
+                        <li>Built ML models for customer behavior prediction and personalization</li>
+                        <li>Implemented deep learning models achieving high accuracy</li>
+                        <li>Optimized model performance and deployment pipelines</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="job">
+                <div class="job-title">Associate Systems Engineer – Data Analytics</div>
+                <div class="job-company">Tata Consultancy Services (TCS)</div>
+                <div class="job-meta">Hyderabad, India · July 2020 – May 2022</div>
+                <div class="job-description">
+                    Developed and deployed data analytics solutions and machine learning models for enterprise clients across various industries.
+                    <ul>
+                        <li>Built predictive models for customer churn and segmentation</li>
+                        <li>Implemented data preprocessing and feature engineering pipelines</li>
+                        <li>Delivered actionable insights through data visualization and reporting</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="job">
+                <div class="job-title">Data Analyst</div>
+                <div class="job-company">Value Labs</div>
+                <div class="job-meta">Hyderabad, India · July 2019 – June 2020</div>
+                <div class="job-description">
+                    Analyzed business data and created reports to support decision-making processes.
+                    <ul>
+                        <li>Performed data cleaning and preprocessing for analysis</li>
+                        <li>Created dashboards and visualizations for stakeholders</li>
+                        <li>Identified trends and patterns in business data</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="section-reveal">
+            <h2>Featured Projects</h2>
+
+            <div class="project">
+                <div class="project-title">Insurance Policy RAG Chatbot</div>
+                <div class="project-description">
+                    Built a comprehensive Retrieval-Augmented Generation (RAG) system for insurance policy analysis, summarization, and Q&A using semantic search and transformer-based QA. Achieved 75% exact match accuracy with 150ms average latency.
+                </div>
+                <div class="project-tech">
+                    <span class="tech-tag">Python</span>
+                    <span class="tech-tag">FastAPI</span>
+                    <span class="tech-tag">Streamlit</span>
+                    <span class="tech-tag">ChromaDB</span>
+                    <span class="tech-tag">Transformers</span>
+                    <span class="tech-tag">Docker</span>
+                </div>
+                <a href="https://github.com/Dhatri-sGit/policy-rag-bot" target="_blank" rel="noopener" class="project-link">
+                    GitHub →
+                </a>
+            </div>
+
+            <div class="project">
+                <div class="project-title">Twitter Sentiment Analysis using Transformers</div>
+                <div class="project-description">
+                    Developed a multi-class sentiment analysis pipeline to classify tweets into Positive, Negative, and Neutral sentiments using both TF-IDF + Logistic Regression and a fine-tuned DistilBERT Transformer, achieving ~89% accuracy.
+                </div>
+                <div class="project-tech">
+                    <span class="tech-tag">Python</span>
+                    <span class="tech-tag">Scikit-learn</span>
+                    <span class="tech-tag">PyTorch</span>
+                    <span class="tech-tag">Transformers</span>
+                </div>
+                <a href="https://github.com/Dhatri-sGit/Twitter-Sentiment-Analysis-Transformers" target="_blank" rel="noopener" class="project-link">
+                    GitHub →
+                </a>
+            </div>
+
+            <div class="project">
+                <div class="project-title">Fashion Image Classification using CNN</div>
+                <div class="project-description">
+                    Built and compared multiple CNN architectures (Baseline, Regularized, and Augmented CNN) for fashion image classification using Fashion-MNIST dataset, achieving ~93% test accuracy.
+                </div>
+                <div class="project-tech">
+                    <span class="tech-tag">Python</span>
+                    <span class="tech-tag">TensorFlow</span>
+                    <span class="tech-tag">Keras</span>
+                    <span class="tech-tag">NumPy</span>
+                </div>
+                <a href="https://github.com/Dhatri-sGit/Fashion-Image-Classification-using-Deep-Learning" target="_blank" rel="noopener" class="project-link">
+                    GitHub →
+                </a>
+            </div>
+
+            <div class="project">
+                <div class="project-title">Customer Segmentation for Retail using Unsupervised ML</div>
+                <div class="project-description">
+                    Built an end-to-end clustering pipeline comparing K-Means, GMM, and Agglomerative clustering for customer segmentation, producing actionable insights for targeted marketing strategies.
+                </div>
+                <div class="project-tech">
+                    <span class="tech-tag">Python</span>
+                    <span class="tech-tag">Scikit-learn</span>
+                    <span class="tech-tag">Pandas</span>
+                    <span class="tech-tag">PCA</span>
+                </div>
+                <a href="https://github.com/Dhatri-sGit/Mall_Segmentation_Unsupervised_ML" target="_blank" rel="noopener" class="project-link">
+                    GitHub →
+                </a>
+            </div>
+
+            <div class="project">
+                <div class="project-title">Telco Customer Churn Prediction</div>
+                <div class="project-description">
+                    Built supervised machine learning models (Logistic Regression, Random Forest, Gradient Boosting) to predict customer churn for telecom companies. Achieved 85% ROC-AUC and 76% F1-Score with Gradient Boosting, analyzing 7,043 customer records across 21 features.
+                </div>
+                <div class="project-tech">
+                    <span class="tech-tag">Python</span>
+                    <span class="tech-tag">Scikit-learn</span>
+                    <span class="tech-tag">Pandas</span>
+                    <span class="tech-tag">Matplotlib</span>
+                    <span class="tech-tag">Seaborn</span>
+                    <span class="tech-tag">Jupyter</span>
+                </div>
+                <a href="https://github.com/Dhatri-sGit/Telco_Customer_Churn_Classification" target="_blank" rel="noopener" class="project-link">
+                    GitHub →
+                </a>
+            </div>
+        </section>
+
+        <section id="certifications">
+            <h2>Certifications</h2>
+            <a href="https://www.coursera.org/account/accomplishments/professional-cert/certificate/FA8CWYV9HZHY" target="_blank" rel="noopener" class="cert-item cert-link">
+                <div class="job-title">Machine Learning Professional Certificate</div>
+                <div class="job-company">IBM</div>
+                <div class="cert-type">Professional Certification</div>
+                <span class="view-cert">View Certificate</span>
+            </a>
+            <a href="https://www.coursera.org/account/accomplishments/verify/1RSFV3ZFWGI6" target="_blank" rel="noopener" class="cert-item cert-link">
+                <div class="job-title">Deep Learning Specialization</div>
+                <div class="job-company">Coursera</div>
+                <div class="cert-type">Specialization Certificate</div>
+                <span class="view-cert">View Certificate</span>
+            </a>
+            <a href="https://certificates.automationanywhere.com/5224198f-201a-417e-acaa-1fa60ecb7561#acc.Kz5dCV34" target="_blank" rel="noopener" class="cert-item cert-link">
+                <div class="job-title">University Certified RPA Professional</div>
+                <div class="job-company">Automation Anywhere</div>
+                <div class="cert-type">RPA Certification</div>
+                <span class="view-cert">View Certificate</span>
+            </a>
+        </section>
+
+        <section id="education">
+            <h2>Education</h2>
+            <div class="edu-item">
+                <div class="job-title">Bachelor of Engineering in ECE</div>
+                <div class="job-company">KL University</div>
+                <div class="job-meta">Guntur, India · 2020</div>
+            </div>
+        </section>
+
+        <section id="leadership">
+            <h2>Leadership & Awards</h2>
+            <div class="leadership-item">
+                <div class="job-title">Chief Student Coordinator</div>
+                <div class="job-company">Samyak Techno-Management Fest, KLU</div>
+            </div>
+            <div class="leadership-item">
+                <div class="job-title">Club Coordinator</div>
+                <div class="job-company">Vachas, Literary Club of KLU</div>
+            </div>
+            <div class="leadership-item">
+                <div class="job-title">Team Excellence Award</div>
+                <div class="job-company">Tata Consultancy Services (TCS)</div>
+            </div>
+            <div class="leadership-item">
+                <div class="job-title">Certificate of Excellence</div>
+                <div class="job-company">National Creativity Aptitude Test (NCAT) · Jan 2017</div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <h2>Get In Touch</h2>
+            <div class="contact-info">
+                <p style="margin-bottom: 1.5rem; color: #4a5568; line-height: 1.7;">I'm always interested in discussing new opportunities, innovative ML projects, or just having a conversation about AI and technology.</p>
+                <div class="contact-item">
+                    <div class="contact-label">Location:</div>
+                    <div class="contact-value">Washington DC-Baltimore Area · Open to relocate</div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-label">Email:</div>
+                    <div class="contact-value">
+                        <a href="mailto:pdhatrishree@gmail.com">pdhatrishree@gmail.com</a>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-label">LinkedIn:</div>
+                    <div class="contact-value">
+                        <a href="https://www.linkedin.com/in/podugu-dhatri-shree" target="_blank" rel="noopener">www.linkedin.com/in/podugu-dhatri-shree</a>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-label">GitHub:</div>
+                    <div class="contact-value">
+                        <a href="https://github.com/Dhatri-sGit" target="_blank" rel="noopener">github.com/Dhatri-sGit</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        &copy; <span id="year"></span> Dhatri Shree Podugu. All rights reserved.
+    </footer>
+
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('nav a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Scroll-triggered reveal for Experience & Projects
+        const revealSections = document.querySelectorAll('.section-reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+        revealSections.forEach(section => revealObserver.observe(section));
+    </script>
+</body>
+</html>
